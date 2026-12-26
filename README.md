@@ -24,7 +24,7 @@ Paste this into a terminal (needs [Node.js](https://nodejs.org)):
 npx skills add LotusFlowerRain/yardage-book -g
 ```
 
-It works with Claude Code, Codex, Cursor and other agents that support skills. They also need [Python](https://www.python.org) on your computer.
+It works with Claude Code, Codex, Cursor and other agents that support skills. They also need [Python](https://www.python.org) 3.10 or newer on your computer.
 
 **No terminal?** [Download the zip](https://github.com/LotusFlowerRain/yardage-book/releases/latest/download/yardage-book.zip), do not unzip it, and upload it on the Skills page of the Claude app. Allow network access for code in the settings, because the maps come from the web.
 

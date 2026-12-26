@@ -28,7 +28,7 @@ Ask for these in one message. Start with what you have, and use the default for 
 
 ## 2. Get the course
 
-`yardage.py` is in the `scripts` folder of this skill. Python 3.9 or newer.
+`yardage.py` is in the `scripts` folder of this skill. It needs Python 3.10 or newer. On a Mac the built-in `python3` can be older than that.
 
 ```
 python -m pip install numpy pillow reportlab pypdfium2

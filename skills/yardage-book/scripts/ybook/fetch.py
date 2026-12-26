@@ -66,7 +66,7 @@ def course(course_id, folder, name=None, patch=None, aerial=True, units=None):
     shapes = osm.shapes_of(elements, plane)
     found, outlines = osm.courses_in(elements, plane, shapes)
     patch = patch or {}
-    chosen = choose(found, course_id, name) if found or not patch.get("holes") else {
+    chosen = choose(found, course_id, name, elements[0].get("tags", {}).get("name", "")) if found or not patch.get("holes") else {
         "name": elements[0].get("tags", {}).get("name", "Golf course"), "holes": {}, "guessed": [], "total": 18}
     notes = []
     if len(found) > 1:
@@ -122,7 +122,7 @@ def course(course_id, folder, name=None, patch=None, aerial=True, units=None):
     return data
 
 
-def choose(found, course_id, name):
+def choose(found, course_id, name, title=""):
     if not found:
         raise SystemExit("OpenStreetMap has no holes for this course. Add them with a patch file, see references/data-sources.md.")
     if name:
@@ -130,8 +130,10 @@ def choose(found, course_id, name):
         if not hits:
             raise SystemExit("No such course here. Choose one of: " + "; ".join(s["name"] for s in found))
         return hits[0]
-    own = [s for s in found if s["home"] == course_id]
-    return (own or found)[0]
+    own = [s for s in found if s["home"] == course_id] or found
+    # Several courses can share one outline, or the course is only a dot on the map. Then its name decides.
+    words = set(re.findall(r"\w+", title.lower()))
+    return max(own, key=lambda s: len(words & set(re.findall(r"\w+", s["name"].lower()))))
 
 
 def centre(ring):

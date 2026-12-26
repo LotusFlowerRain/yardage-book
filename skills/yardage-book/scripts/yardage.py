@@ -12,6 +12,8 @@ import json
 import os
 import sys
 
+if sys.version_info < (3, 10):
+    raise SystemExit("This needs Python 3.10 or newer, and this is %d.%d. Get a new one from python.org." % sys.version_info[:2])
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 for stream in (sys.stdout, sys.stderr):
