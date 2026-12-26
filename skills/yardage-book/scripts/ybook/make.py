@@ -136,7 +136,7 @@ def guide(c, book, pw, ph, sheets_, paper):
         y = p.bullets(a, y + 6.8, 84, items, 11.4, 5, 1.6) + 5
 
 
-def previews(pdf, folder, name="page", columns=4, dpi=95):
+def previews(pdf, folder, name="page", columns=4, rows=1, dpi=125):
     """Contact sheets of a PDF, so that every page can be looked at."""
     try:
         import pypdfium2
@@ -146,7 +146,7 @@ def previews(pdf, folder, name="page", columns=4, dpi=95):
     doc = pypdfium2.PdfDocument(pdf)
     out = []
     ims = [doc[i].render(scale=dpi / 72).to_pil().convert("RGB") for i in range(len(doc))]
-    per = columns * 2
+    per = columns * rows
     for k in range(0, len(ims), per):
         part = ims[k:k + per]
         w, h = part[0].size

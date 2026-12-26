@@ -307,7 +307,7 @@ class Places:
     def block(self, x, y, w, h, weight=1.0):
         self.taken.append((x, y, w, h, weight))
 
-    def block_line(self, a, b, weight=.35, size=1.6):
+    def block_line(self, a, b, weight=1.1, size=1.6):
         n = max(1, int(math.hypot(b[0] - a[0], b[1] - a[1]) / 1.5))
         for i in range(n + 1):
             self.block(a[0] + (b[0] - a[0]) * i / n - size / 2, a[1] + (b[1] - a[1]) * i / n - size / 2, size, size, weight)

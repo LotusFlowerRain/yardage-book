@@ -50,7 +50,7 @@ Write the holes in a patch file, with positions as `[latitude, longitude]` from 
 }}
 ```
 
-`green` is optional. Without it the book draws a circle and shows no slopes. Then:
+`green` is optional. Without it the script takes the green of the map at the end of the line, or draws a circle when there is none. A patch also moves a hole whose line on the map is wrong, for example when the tees changed. Then:
 
 ```
 python scripts/yardage.py fetch way/123 folder --patch patch.json

@@ -43,7 +43,7 @@ TEXT = {
     "pale": "Pale (1%)", "yellow": "Yellow (3%)", "orange": "Orange (4% and up)", "read": "Read any putt in four steps", "steepest": "Steepest to calmest", "careful": "Careful", "friendly": "Friendly",
     "read_steps": ["**Find the low side first.** Water, drains and valleys pull putts.", "**Match the flag** to the green map. Check the arrow under your ball line.",
                    "**Uphill:** hit it firm, less break. **Downhill:** just touch it, more break.", "**From 30 feet and more,** only think about speed."],
-    "memory": "One round to remember", "memory_sub": "Fill this in at the 19th hole.", "shot": "{name} shot", "memory_lines": ["Best shot of the day", "Worst shot (still smiled)", "Longest putt"], "saw": "I saw", "signed": "Signed",
+    "memory": "One round to remember", "memory_sub": "Fill this in at the 19th hole.", "shot": "{name}'s score", "memory_lines": ["Best shot of the day", "Worst shot (still smiled)", "Longest putt"], "saw": "I saw", "signed": "Signed",
     "about": "About the numbers", "about_sub": "Made for one friendly round. Local knowledge is always right.", "legal": "Is it legal?",
     "legal_text": "The pages and green maps fit the size limits of Rule 4.3a (4.25 by 7 inches, 3/8 inch for 5 yards). Some competitions only allow books they approve, so ask first.",
     "more": "More notes", "sticker": "Pro shop sticker\nor stamp here", "blank": "Notes", "yards": "yards", "metres": "metres", "yd": "yd", "m": "m",
@@ -346,6 +346,10 @@ class Book:
             spots.block_line(a, b)
         for q in points[1:-1]:
             spots.block(q[0] - 2.4, q[1] - 2.4, 4.8, 4.8, 3)
+        for s in self.course.around(("bunker",), h["way"], 45):  # labels should not hide the sand
+            q = [to(z) for z in s["pts"]]
+            a, b = min(z[0] for z in q), min(z[1] for z in q)
+            spots.block(a, b, max(z[0] for z in q) - a, max(z[1] for z in q) - b, .8)
         for q in h["tees"].values():
             q = to(q)
             spots.block(q[0] - 1.5, q[1] - 1.5, 3, 3, 2)
@@ -974,7 +978,7 @@ def auto_brief(book):
         out.append("**Rain is likely while you play.** Two dry gloves and a towel under the umbrella.")
     top, gust = max(h["wind"] for h in hours), max(h["gust"] for h in hours)
     light, strong = (8, 15) if f else (13, 24)
-    out.append(f"**{'Light' if top < light else 'Some' if top < strong else 'Strong'} wind,** up to {round(top)} {w['speed']}. Gusts to {round(gust)} are possible." + (" Take one more club into it and swing easy." if top >= light else ""))
+    out.append(f"**{'Light' if top < light else 'Some' if top < strong else 'Strong'} wind,** up to {round(top)} {w['speed']}. Gusts to {round(max(gust, top))} are possible." + (" Take one more club into it and swing easy." if top >= light else ""))
     low = min(h["temp"] for h in hours)
     if low < (55 if f else 13):
         out.append(f"**Cold at {round(low)}°{w['degrees']}.** The ball flies shorter. Between two clubs, take the longer one.")

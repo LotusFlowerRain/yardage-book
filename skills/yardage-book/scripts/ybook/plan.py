@@ -87,10 +87,7 @@ def tee_spots(course, h, card):
     for ring in h["tees"]:
         ring = [tuple(p) for p in ring]
         c = (sum(p[0] for p in ring) / len(ring), sum(p[1] for p in ring) / len(ring))
-        _, at = to_line(c, line)
-        if at < .01:  # behind the start of the line
-            at = (c[0] - line[0][0]) * ahead[0] + (c[1] - line[0][1]) * ahead[1]
-        pads.append({"ring": ring, "c": c, "left": total - at, "half": max(dist(a, b) for a in ring for b in ring) / 2})
+        pads.append({"ring": ring, "c": c, "left": path_length(route(h, c)), "half": max(dist(a, b) for a in ring for b in ring) / 2})
     taken, out = [], {}
     for t in sorted(course.tees, key=lambda t: -(card.get(t["name"]) or 0)):
         if not card.get(t["name"]):
@@ -98,10 +95,10 @@ def tee_spots(course, h, card):
         want = card[t["name"]] * course.u
         best = min(pads, key=lambda s: max(0, abs(s["left"] - want) - s["half"]) + abs(s["left"] - want) * .05, default=None)
         if best and abs(best["left"] - want) < best["half"] + 11:
-            # A long tee holds several colours, so move along it to the right distance.
-            p = add(best["c"], ahead, max(-best["half"] * .8, min(best["half"] * .8, best["left"] - want)))
-            if not inside(p, best["ring"]):
-                p = best["c"]
+            # A long tee holds several colours, so move along it to the right distance, but not off the tee.
+            toward = unit(best["c"], route(h, best["c"])[1])
+            shift = best["left"] - want
+            p = next((q for q in (add(best["c"], toward, shift * k / 10) for k in range(10, 0, -1)) if inside(q, best["ring"])), best["c"])
         else:
             p = along(line, total - want)
         while any(dist(p, q) < 4.5 for q in taken):
@@ -183,8 +180,10 @@ def safest(course, h, start, way, first, wedge):
             continue
         p, wide = landing(course, start, metres, way)
         rest = dist(p, way[-1]) / course.u
-        # Too far from the green costs more than too close to it.
-        value = reach(c) - (35 if rest < 45 else 0) if first else 150 - (rest - wedge) * (.9 if rest > wedge else -.25)
+        if first:
+            value = reach(c) - (35 if rest < 45 else 0)
+        else:  # up to a full wedge every yard closer helps a lot, after that a little, and the last forty are awkward
+            value = 150 - max(0, rest - wedge) * .9 + reach(c) * .1 - (20 if rest < 40 else 0)
         value -= danger(course, p, unit(start, p)) + (45 if wide == 0 else 18 if wide < 17 else 0)
         if best is None or value > best[0]:
             best = (value, c["name"], p, wide)
@@ -208,8 +207,8 @@ def shots(course, h, tee, words, wanted=None, like=None):
             last = plays <= reach(course.longest(on_tee)) + 8
             if on_tee and par > 3:
                 last = False
-            if par >= 5 and k == 1 and real > wedge + 25 and not words.get("go_for_it"):
-                last = False
+            if par >= 5 and k == 1 and real > wedge + 25:  # go for the green only with a club that gets there
+                last = last and words.get("go_for_it", plays <= reach(course.longest(False)) - 5)
             name = None
         spot = None
         if not last and real >= 35 and k < 7:
@@ -246,9 +245,14 @@ def hazards(course, h, tee, first):
     d = unit(tee, end)
     longest = max((reach(c) for c in course.clubs), default=230) * course.u
     ring = [tuple(p) for p in h["green"]]
+    others = [x["line"] for x in course.holes.values() if x is not h]
     out = []
     for s in course.around(("bunker", "water", "stream"), [tee, add(tee, d, longest + 50)], 60):
         pts = s["pts"]
+        c = (sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts))
+        own = min(to_line(c, h["line"])[0], to_line(c, [tee, end])[0])
+        if s["kind"] == "bunker" and own > 20 and any(to_line(c, x)[0] < own for x in others):
+            continue  # it belongs to the next hole
         if s["kind"] == "bunker" and not short and min(to_ring(p, ring) for p in pts) < 14:
             continue  # greenside sand is on the green page
         off = [(p[0] - tee[0]) * -d[1] + (p[1] - tee[1]) * d[0] for p in pts]
@@ -267,7 +271,7 @@ def hazards(course, h, tee, first):
         else:
             front = [p for p, a in zip(pts, ahead) if a > 0]
             close, far = min(dist(tee, p) for p in front), max(dist(tee, p) for p in front)
-        if gap > 42 or close > (dist(tee, end) - 5 if short else longest + 38):
+        if gap > 34 or close > (dist(tee, end) - 5 if short else longest + 38):
             continue
         carry = across and far < dist(tee, end) - 4
         metres = far if carry else close
@@ -275,13 +279,14 @@ def hazards(course, h, tee, first):
             continue
         value = abs(metres - dist(tee, end)) + gap * 1.2 - (0 if s["kind"] == "bunker" else 40) + (25 if s["kind"] != "stream" and area(pts) < 40 else 0)
         out.append({"kind": s["kind"], "yards": round(metres / course.u), "carry": carry, "at": min(pts, key=lambda p: abs(dist(tee, p) - metres)),
-                    "side": 1 if sum(off) > 0 else -1, "gap": round(gap / course.u), "value": value})
+                    "side": 1 if sum(off) > 0 else -1, "gap": round(gap / course.u), "value": value,
+                    "past": round(far / course.u)})
     if not short:  # the sea has no shape on the map, so walk along the line of the shot until it gets wet
         wet = next((m for m in range(60, int(longest + 40), 2) if course.in_sea(add(tee, d, m))), None)
         if wet:
             dry = next((m for m in range(wet, int(dist(tee, end)), 2) if not course.in_sea(add(tee, d, m))), None)
             metres = dry or wet
-            out.append({"kind": "water", "yards": round(metres / course.u), "carry": bool(dry), "at": add(tee, d, metres), "side": -1, "gap": 0, "value": -99})
+            out.append({"kind": "water", "yards": round(metres / course.u), "carry": bool(dry), "at": add(tee, d, metres), "side": -1, "gap": 0, "value": -99, "past": round((dry or wet) / course.u)})
     out.sort(key=lambda x: x["value"])
     kept = []
     for x in out:
@@ -315,7 +320,8 @@ def green_facts(course, h, start):
     around = []
     for s in course.around(("bunker", "water"), ring, 14):
         if min(to_ring(p, ring) for p in s["pts"]) < 14:
-            q = min(s["pts"], key=lambda p: to_ring(p, ring))
+            close = [p for p in s["pts"] if to_ring(p, ring) < 16]
+            q = (sum(p[0] for p in close) / len(close), sum(p[1] for p in close) / len(close))
             around.append({"kind": s["kind"], "where": where((q[0] - mid[0], q[1] - mid[1]), d)})
     out = {"front": round(front / course.u), "back": round(back / course.u), "wide": round((left - right) / course.u),
            "dir": d, "around": around, "feet": int(round(area(ring) * 10.764, -2)), "tilt": None}

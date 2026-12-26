@@ -91,10 +91,19 @@ def course(course_id, folder, name=None, patch=None, aerial=True, units=None):
             raise SystemExit(f"Hole {n} in the patch needs a line: tee, corners and green as [lat, lon].")
         ring, mid = osm.green_for(h["line"], greens)
         if ring is None:
-            notes.append(f"Hole {n}: the green is not on the map, a circle is drawn instead.")
+            notes.append(f"Hole {n}: the green is not on the map, so the book draws a circle and shows no slopes.")
             ring = [(mid[0] + 13 * math.cos(a / 12 * math.pi), mid[1] + 13 * math.sin(a / 12 * math.pi)) for a in range(24)]
         h["green"], h["mid"], h["drawn"] = ring, mid, ring in greens
-        h["tees"] = [t for t in tees if to_line(centre(t), h["line"])[0] < 45 and to_line(centre(t), [along(h["line"], -150), h["line"][0], along(h["line"], min(220, path_length(h["line"]) * .45))])[0] < 45]
+    # Forward tees can sit far beside the line of the hole, so each tee goes to the hole that starts closest to it.
+    starts = {("this", n): start_of(h["line"]) for n, h in holes.items()}
+    starts.update({(s["name"], n): start_of(h.line) for s in found if s is not chosen for n, h in s["holes"].items()})
+    for h in holes.values():
+        h["tees"] = []
+    for t in tees:
+        c = centre(t)
+        far, key = min((to_line(c, line)[0], k) for k, line in starts.items())
+        if far < 90 and key[0] == "this":
+            holes[key[1]]["tees"].append(t)
     missing = [n for n in range(1, max(holes, default=0) + 1) if n not in holes]
     if missing or not holes:
         notes.append(f"Not on the map: holes {missing or 'all'}. Add them with a patch file, see references/data-sources.md.")
@@ -120,6 +129,11 @@ def course(course_id, folder, name=None, patch=None, aerial=True, units=None):
             job.result()
     save(folder, "course.json", data)
     return data
+
+
+def start_of(line):
+    """The part of a hole where its tees are: from well behind the back tee to the forward tees."""
+    return [along(line, -120), line[0], along(line, min(200, path_length(line) * .4))]
 
 
 def choose(found, course_id, name, title=""):

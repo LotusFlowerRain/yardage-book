@@ -86,7 +86,7 @@
 - `at` is the distance from the main tee along the hole, `off` how far to the side of its line. This is the same for `labels`, `hazards` and `ok_at`.
 - `labels`: names on the map, such as Ocean, Ditch, Big oak. One to three words.
 - `hazards`: replaces the red tags that the script chose. An empty list `[]` removes them.
-- `leave`: the distance to leave for the last shot of a par 5. `"go_for_it": true` allows a second shot to the green.
+- `leave`: the distance to leave for the last shot of a par 5. `"go_for_it"`: `true` or `false` decides whether the second shot goes for the green. Without it the script decides.
 - `putts`: without it the page says which way the green falls.
 - `edges`: `[-13, 9]` replaces the distances to the front and back edge, for greens where they make no sense, such as a double green.
 

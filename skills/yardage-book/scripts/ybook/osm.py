@@ -3,10 +3,11 @@ how to turn an answer into holes in playing order. Volunteers map courses in man
 ways, so whatever had to be guessed ends up in a warning."""
 import json
 import re
+import time
 from collections import Counter, defaultdict
 
 from .geo import along, area, box, centroid, dist, inside, path_length, to_line, to_ring
-from .net import get, post
+from .net import get, post, say
 
 SERVERS = [
     "https://overpass-api.de/api/interpreter",
@@ -28,14 +29,17 @@ COMMON = re.compile(r"^(golf|course|club|links|country|the|of|and|at|gc|cc)$", r
 
 def ask(query):
     problem = None
-    for server in SERVERS:
+    # The first server is the good one, but it makes busy users wait. So come back to it after the others.
+    for server, wait, limit in ((SERVERS[0], 0, 80), (SERVERS[1], 2, 40), (SERVERS[0], 15, 80), (SERVERS[2], 0, 40), (SERVERS[0], 30, 90)):
+        time.sleep(wait)
         try:
-            answer = json.loads(post(server, {"data": query}))
+            answer = json.loads(post(server, {"data": query}, timeout=limit, tries=1))
             if re.search(r"error|timed out", answer.get("remark", ""), re.I):
                 raise RuntimeError(answer["remark"])
             return answer["elements"]
-        except Exception as e:  # the next server may be less busy
+        except Exception as e:
             problem = e
+            say("OpenStreetMap is busy, trying again ...")
     raise SystemExit(f"OpenStreetMap did not answer ({problem}). Wait a minute and try again.")
 
 

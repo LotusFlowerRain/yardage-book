@@ -68,7 +68,7 @@ def starter(c):
     return {
         "course": c["name"], "date": "", "tee_time": "", "units": c["units"], "players": [],
         "player": {"name": "", "index": None}, "main_tee": "", "tees": [], "clubs": [], "card_source": "",
-        "rules": [], "holes": {str(h["n"]): {"par": h["par"], "hcp": h["hcp"], "yards": {}, "title": "", "note": "", "aim": "", "ok": "", "never": "", "ok_at": "short"} for h in c["holes"]},
+        "rules": [], "holes": {str(h["n"]): {"par": h["par"], "hcp": h["hcp"], "yards": {}, "title": "", "note": "", "aim": "", "ok": "", "never": "", "ok_at": ""} for h in c["holes"]},
     }
 
 

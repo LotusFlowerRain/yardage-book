@@ -140,10 +140,16 @@ def drawn(course, view, dpi=300, colors=COLORS, kinds=ORDER, shade=True):
 def aerial(course, view, dpi=300):
     """The aerial photo, turned and cut to the window, a little brighter for print."""
     x, y = view.pixels(dpi)
-    a = course.grids["photo"].at(*mercator(course.plane, x, y)).astype(np.float32)
+    g = course.grids["photo"]
+    mx, my = mercator(course.plane, x, y)
+    a = g.at(mx, my).astype(np.float32)
+    col, row = (mx - g.west) / g.px, (g.north - my) / g.px
+    outside = (col < 0) | (row < 0) | (col > g.data.shape[1]) | (row > g.data.shape[0])
     grey = a.mean(axis=2, keepdims=True)
     a = np.clip(grey + (a - grey) * 1.22, 0, 255)
-    return np.clip(((a / 255) ** .78) * 262, 0, 255), x, y
+    a = np.clip(((a / 255) ** .78) * 262, 0, 255)
+    a[outside] = (222, 230, 214)
+    return a, x, y
 
 
 def shape_mask(view, size, polygons=(), lines=(), dots=()):

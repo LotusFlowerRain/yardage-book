@@ -132,6 +132,20 @@ class Holes(unittest.TestCase):
         spots = plan.tee_spots(self.course, h, {"White": 330})  # no tee there
         self.assertAlmostEqual(geo.dist(spots["White"], h["mid"]), 330 * YD, delta=1)
 
+    def test_tee_stays_on_the_tee(self):
+        # The card is 8 yards longer than the box allows, so the tee goes to its back edge.
+        h = self.data["holes"][1]
+        spot = plan.tee_spots(self.course, h, {"White": round(360 / YD) + 16})["White"]
+        self.assertTrue(geo.inside(spot, h["tees"][0]))
+        self.assertLess(spot[1], -5)
+
+    def test_far_club_beats_two_wedges(self):
+        # 200 yards left and a 215 club in the bag: nobody hits two wedges.
+        words = {"yards": {"White": 440}}
+        h = {**self.data["holes"][3], "par": 5}
+        shots = plan.shots(self.course, h, (h["mid"][0], h["mid"][1] - 440 * YD), words)
+        self.assertEqual(len(shots), 2)
+
     def test_shots_reach_the_green(self):
         for n in self.course.holes:
             h = plan.hole(self.course, n)

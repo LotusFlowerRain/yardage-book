@@ -10,9 +10,9 @@ The page has a fixed size. These limits keep the build free of warnings.
 |---|---|---|
 | `title` | 2 to 7 words | Stop at the cliff. Then go for glory. |
 | `note` | 170 characters | Blind, uphill tee shot. The fairway ends at a cliff, so no driver. Shot 2 flies the ocean: enough club, smooth swing. |
-| `aim` | 70 | Tee: left-center. Shot 2: left half of the green. |
-| `ok` | 60 | Left. Plan B is a pitch from the fairway. |
-| `never` | 60 | Short or right: it's gone. |
+| `aim` | 50 for one line, 95 for two | Tee: left-center. Shot 2: left half of the green. |
+| `ok` | 50 | Left. Plan B is a pitch from the fairway. |
+| `never` | 50 | Short or right: it's gone. |
 | `putts` | 60 | Steep back to front. Stay below the hole. |
 | `warning` | 85 | Rebuilt 2022. Arrows show an older survey: trust the tilt, not the details. |
 
@@ -34,7 +34,7 @@ The page has a fixed size. These limits keep the build free of warnings.
 - **Into greens, aim for the middle,** then move away from the worst side. Look at the green facts: which side has the bunkers, and which way do putts fall?
 - **The good miss** is the side with the most green between the ball and the flag, and an uphill chip. On a green that falls toward the player that is short.
 - **Slopes:** below 2 percent is calm, 2 to 4 is medium, more than 4 is steep. On a steep green the only advice that matters is to stay below the hole.
-- **Par 5:** three easy clubs unless the player reaches it with a shot they own. `"go_for_it": true` lets the plan try in two.
+- **Par 5:** the plan goes for the green in two only when a club from the ground clearly gets there. `"go_for_it": false` keeps it at three shots, `true` tries anyway. With water or a deep bunker in front, three is right for most players.
 
 ## Playing conditions
 
