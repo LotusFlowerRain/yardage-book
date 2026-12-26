@@ -1,0 +1,566 @@
+{
+ "course": "Pebble Beach",
+ "date": "2026-12-28",
+ "tee_time": "9:00",
+ "units": "yd",
+ "players": [
+  "Sam",
+  "Alex"
+ ],
+ "player": {
+  "name": "Sam",
+  "index": 14.2
+ },
+ "main_tee": "Gold",
+ "tees": [
+  {
+   "name": "Blue",
+   "rating": 74.9,
+   "slope": 144
+  },
+  {
+   "name": "Gold",
+   "rating": 73.4,
+   "slope": 137
+  },
+  {
+   "name": "White",
+   "rating": 71.7,
+   "slope": 135
+  }
+ ],
+ "card_source": "course website",
+ "clubs": [
+  {
+   "name": "Driver",
+   "yards": 240
+  },
+  {
+   "name": "3-wood",
+   "yards": 215
+  },
+  {
+   "name": "4-hybrid",
+   "yards": 195
+  },
+  {
+   "name": "5-iron",
+   "yards": 180
+  },
+  {
+   "name": "6-iron",
+   "yards": 170
+  },
+  {
+   "name": "7-iron",
+   "yards": 158
+  },
+  {
+   "name": "8-iron",
+   "yards": 146
+  },
+  {
+   "name": "9-iron",
+   "yards": 134
+  },
+  {
+   "name": "PW",
+   "yards": 120
+  },
+  {
+   "name": "50°",
+   "yards": 105
+  },
+  {
+   "name": "54°",
+   "yards": 90
+  },
+  {
+   "name": "58°",
+   "yards": 72,
+   "guess": true
+  }
+ ],
+ "holes": {
+  "1": {
+   "par": 4,
+   "hcp": 6,
+   "yards": {
+    "Blue": 378,
+    "Gold": 349,
+    "White": 337
+   },
+   "title": "Lay up to the corner.",
+   "note": "Bends right. Leave the driver in the bag: get to the corner, then a short iron up to a long, skinny green.",
+   "aim": "At the corner bunker, left-center. Your club stops short of it.",
+   "ok": "Tee: right is a pitch-out. Green: short.",
+   "never": "Left off the tee (woods). Long at the green.",
+   "ok_at": "short",
+   "shots": [
+    "4-hybrid",
+    "auto"
+   ],
+   "labels": [
+    {
+     "text": "Trees",
+     "side": "right",
+     "at": 200,
+     "off": 45
+    }
+   ]
+  },
+  "2": {
+   "par": 5,
+   "hcp": 10,
+   "yards": {
+    "Blue": 509,
+    "Gold": 491,
+    "White": 458
+   },
+   "title": "Two easy shots, then a wedge.",
+   "note": "The pros' easiest hole. The fairway ends 100 yards short of the green at a ditch. Stop before it.",
+   "aim": "Middle. Bunkers on both sides.",
+   "ok": "Short of the green, on the front strip of fairway.",
+   "never": "The ditch. Clearing it means flying the ball to within 60 yards of the green.",
+   "ok_at": "short",
+   "shots": [
+    "3-wood",
+    "8-iron",
+    "auto"
+   ],
+   "labels": [
+    {
+     "text": "Ditch",
+     "side": "left",
+     "at": 400,
+     "off": 25
+    }
+   ]
+  },
+  "3": {
+   "par": 4,
+   "hcp": 12,
+   "yards": {
+    "Blue": 397,
+    "Gold": 381,
+    "White": 340
+   },
+   "title": "Aim right, let it bend left.",
+   "note": "Dogleg left over a valley. The safe side is right. Don't cut the trees at the corner.",
+   "aim": "Right-center. A small draw is perfect.",
+   "ok": "Tee: right. Green: short, it's open.",
+   "never": "Left at the corner: trees and trouble.",
+   "ok_at": "short",
+   "shots": [
+    "3-wood",
+    "auto"
+   ]
+  },
+  "4": {
+   "par": 4,
+   "hcp": 16,
+   "yards": {
+    "Blue": 333,
+    "Gold": 308,
+    "White": 295
+   },
+   "title": "Lay up, wedge, smile.",
+   "note": "Short and uphill. Carry the cross bunker and stop in the wide part. A driver only brings in nine bunkers and the cliff.",
+   "aim": "Middle of the fairway.",
+   "ok": "Short of the green. A chip up the slope is easy.",
+   "never": "Right (ocean). Past the hole (scary putt).",
+   "ok_at": "short",
+   "shots": [
+    "4-hybrid",
+    "auto"
+   ],
+   "labels": [
+    {
+     "text": "Ocean",
+     "side": "right",
+     "at": 150,
+     "off": 60
+    }
+   ]
+  },
+  "5": {
+   "par": 3,
+   "hcp": 14,
+   "yards": {
+    "Blue": 189,
+    "Gold": 145,
+    "White": 134
+   },
+   "title": "Land it front-left.",
+   "note": "Nicklaus built this one on the cliff. The green runs from front-left to back-right, so let the ball drift with the slope.",
+   "aim": "Front-left half of the green.",
+   "ok": "Short-left, on the grass.",
+   "never": "Right: cliff, then ocean.",
+   "ok_at": "short left",
+   "labels": [
+    {
+     "text": "Ocean",
+     "side": "right",
+     "at": 90,
+     "off": 45
+    }
+   ]
+  },
+  "6": {
+   "par": 5,
+   "hcp": 2,
+   "yards": {
+    "Blue": 498,
+    "Gold": 490,
+    "White": 465
+   },
+   "title": "Three-wood, then climb the wall.",
+   "note": "Downhill tee shot, so 3-wood is plenty. Shot 2 is blind, up a hill four stories high. Clear it and leave a wedge.",
+   "aim": "Middle of the fairway. Bunkers left, cliff right.",
+   "ok": "Left side, on every shot.",
+   "never": "Right. It's the ocean all the way.",
+   "ok_at": "left",
+   "warning": "Rebuilt 2024. Arrows show a 2018-19 survey: trust the tilt, not the details.",
+   "shots": [
+    "3-wood",
+    "5-iron",
+    "auto"
+   ],
+   "labels": [
+    {
+     "text": "Ocean",
+     "side": "right",
+     "at": 300,
+     "off": 60
+    }
+   ]
+  },
+  "7": {
+   "par": 3,
+   "hcp": 18,
+   "yards": {
+    "Blue": 107,
+    "Gold": 98,
+    "White": 94
+   },
+   "title": "Forget the flag. Hit the middle.",
+   "note": "The most famous short par 3 in golf. Downhill, so it plays 8 to 10 yards shorter. Smooth swing.",
+   "aim": "Dead center of the green.",
+   "ok": "Short-left on the grass.",
+   "never": "Long or right: rocks and sea.",
+   "ok_at": "short left",
+   "labels": [
+    {
+     "text": "Ocean",
+     "side": "right",
+     "at": 45,
+     "off": 38
+    }
+   ]
+  },
+  "8": {
+   "par": 4,
+   "hcp": 4,
+   "yards": {
+    "Blue": 416,
+    "Gold": 388,
+    "White": 364
+   },
+   "title": "Stop at the cliff. Then go for glory.",
+   "note": "Blind, uphill tee shot over the aiming rock. The fairway ends at a cliff, so no driver. Shot 2 flies the ocean: enough club, smooth swing.",
+   "aim": "Tee: over the aiming rock, left-center. Shot 2: left half of the green.",
+   "ok": "Left. Plan B: 9-iron to the left fairway, then a pitch.",
+   "never": "Short or right: it's gone.",
+   "ok_at": "left",
+   "warning": "Rebuilt 2022. Arrows show a 2018-19 survey: trust the tilt, not the details.",
+   "shots": [
+    "4-hybrid",
+    "auto"
+   ],
+   "labels": [
+    {
+     "text": "Cliff and ocean",
+     "side": "right",
+     "at": 290,
+     "off": 45
+    }
+   ],
+   "hazards": [
+    {
+     "text": "fairway ends 231",
+     "side": "left",
+     "at": 231,
+     "off": 26
+    }
+   ]
+  },
+  "9": {
+   "par": 4,
+   "hcp": 8,
+   "yards": {
+    "Blue": 483,
+    "Gold": 463,
+    "White": 436
+   },
+   "title": "Start it left, let it roll.",
+   "note": "Long par 4, and you get a stroke. The fairway tilts hard to the beach, so start the driver left. Then play for the front right, away from the deep bunker.",
+   "aim": "Tee: left edge of the fairway. Shot 2: right half of the green.",
+   "ok": "Short of the green, right of the front bunker.",
+   "never": "Right off the tee: beach. The deep front-left bunker.",
+   "ok_at": "short",
+   "labels": [
+    {
+     "text": "Beach",
+     "side": "right",
+     "at": 250,
+     "off": 65
+    }
+   ]
+  },
+  "10": {
+   "par": 4,
+   "hcp": 3,
+   "yards": {
+    "Blue": 444,
+    "Gold": 428,
+    "White": 408
+   },
+   "title": "Same again: start it left.",
+   "note": "The widest fairway on the course, but everything slides to Carmel Beach. The green is open in front, so short is safe.",
+   "aim": "Just right of the left bunkers.",
+   "ok": "Short. The front is open.",
+   "never": "Right: cliff, then beach.",
+   "ok_at": "short",
+   "labels": [
+    {
+     "text": "Beach",
+     "side": "right",
+     "at": 290,
+     "off": 65
+    }
+   ]
+  },
+  "11": {
+   "par": 4,
+   "hcp": 9,
+   "yards": {
+    "Blue": 370,
+    "Gold": 349,
+    "White": 338
+   },
+   "title": "Drive left, stay below the hole.",
+   "note": "Turning inland and uphill. The left side of the fairway opens up the green. Short of the flag is always good here.",
+   "aim": "Left half of the fairway.",
+   "ok": "Short. An uphill chip is fine.",
+   "never": "Above the hole. Ever.",
+   "ok_at": "short",
+   "warning": "Rebuilt 2021. Arrows show a 2018-19 survey: trust the tilt, not the details."
+  },
+  "12": {
+   "par": 3,
+   "hcp": 17,
+   "yards": {
+    "Blue": 202,
+    "Gold": 187,
+    "White": 176
+   },
+   "title": "Right-front. It kicks left.",
+   "note": "Downhill par 3 to a wide, shallow green. The way in is the gap at the front right. Land it there and let it feed left.",
+   "aim": "Front-right edge of the green.",
+   "ok": "Short-right, in the gap.",
+   "never": "The big front-left bunker.",
+   "ok_at": "short right"
+  },
+  "13": {
+   "par": 4,
+   "hcp": 7,
+   "yards": {
+    "Blue": 401,
+    "Gold": 390,
+    "White": 370
+   },
+   "title": "Right of the giant bunker.",
+   "note": "A 100-yard-long bunker eats the left side, and three more pinch the right. Your driver just reaches the wide part. Then uphill, below the hole.",
+   "aim": "Middle of the fairway.",
+   "ok": "Short, between the two front bunkers.",
+   "never": "Left bunker. Past the hole.",
+   "ok_at": "short",
+   "shots": [
+    "Driver",
+    "auto"
+   ]
+  },
+  "14": {
+   "par": 5,
+   "hcp": 1,
+   "yards": {
+    "Blue": 559,
+    "Gold": 545,
+    "White": 490
+   },
+   "title": "Three honest shots.",
+   "note": "The hardest hole. Three easy clubs beat one big one. Stay well back on shot 2, because the fairway pinches at 100. Shot 3 climbs a hill.",
+   "aim": "Tee: left-center. Shot 3: right half, past the middle.",
+   "ok": "Right and deep. The ball stays up there.",
+   "never": "Short-left: deepest bunker on the course, and a tree.",
+   "ok_at": "right long",
+   "shots": [
+    "Driver",
+    "5-iron",
+    "auto"
+   ]
+  },
+  "15": {
+   "par": 4,
+   "hcp": 13,
+   "yards": {
+    "Blue": 393,
+    "Gold": 375,
+    "White": 338
+   },
+   "title": "Fairway, short iron, birdie chance.",
+   "note": "One of the easier holes. Carry the bushes, stay short of the pot bunker in the fairway, then a downhill short iron.",
+   "aim": "Middle of the fairway.",
+   "ok": "Short of the green.",
+   "never": "Right: out of bounds along the road.",
+   "ok_at": "short",
+   "warning": "Rebuilt 2025. Arrows show a 2018-19 survey: trust the tilt, not the details.",
+   "shots": [
+    "Driver",
+    "auto"
+   ]
+  },
+  "16": {
+   "par": 4,
+   "hcp": 11,
+   "yards": {
+    "Blue": 400,
+    "Gold": 378,
+    "White": 368
+   },
+   "title": "Carry the island, then aim right.",
+   "note": "Fly the big bunker in the middle of the fairway to a flat shelf. Shot 2 is downhill over a ditch, to a green that leans hard left.",
+   "aim": "Tee: over the island bunker. Shot 2: right edge of the green.",
+   "ok": "Right side of the green. It feeds back.",
+   "never": "Short: ditch and bunker. Left of the flag.",
+   "ok_at": "right",
+   "shots": [
+    "3-wood",
+    "auto"
+   ]
+  },
+  "17": {
+   "par": 3,
+   "hcp": 15,
+   "yards": {
+    "Blue": 182,
+    "Gold": 176,
+    "White": 166
+   },
+   "title": "Right half. Every time.",
+   "note": "The famous hourglass green. The right half is closer and open in front. The left half is only 16 paces deep behind a huge bunker.",
+   "aim": "Middle of the right half, even if the flag is left.",
+   "ok": "Short-right, on the grass.",
+   "never": "Left: bunker, then the bay.",
+   "ok_at": "short right",
+   "labels": [
+    {
+     "text": "Ocean",
+     "side": "left",
+     "at": 110,
+     "off": 45
+    }
+   ]
+  },
+  "18": {
+   "par": 5,
+   "hcp": 5,
+   "yards": {
+    "Blue": 541,
+    "Gold": 531,
+    "White": 506
+   },
+   "title": "Walk home along the ocean.",
+   "note": "Aim just left of the tree in the fairway. Shot 2 stays left of the tree, right of the long beach bunker.",
+   "aim": "Tee: left edge of the tree. Shot 2: middle of the fairway.",
+   "ok": "Right, but not too far.",
+   "never": "Left. All the way home.",
+   "ok_at": "short",
+   "shots": [
+    "Driver",
+    "6-iron",
+    "auto"
+   ],
+   "labels": [
+    {
+     "text": "Ocean",
+     "side": "left",
+     "at": 280,
+     "off": 75
+    }
+   ]
+  }
+ },
+ "highlights": [
+  7,
+  8,
+  18
+ ],
+ "rules_title": "Six rules of Pebble",
+ "rules": [
+  {
+   "title": "Stay below the hole.",
+   "text": "Almost every green tilts back to front. Short is good. Long is a three-putt."
+  },
+  {
+   "title": "Everything goes to the ocean.",
+   "text": "If you cannot read a putt, play it to break toward the sea."
+  },
+  {
+   "title": "Middle of the green, always.",
+   "text": "These are the smallest greens on the PGA Tour, about 3,500 square feet. The middle is never far from the flag."
+  },
+  {
+   "title": "Score early.",
+   "text": "Holes 1 to 7 are the scoring holes. From 8 to 10, bogey is a good score."
+  },
+  {
+   "title": "Forget hero shots.",
+   "text": "Near the cliff, take the club you trust. A ball in the sea costs more than a wedge."
+  },
+  {
+   "title": "Ask the caddie, then commit.",
+   "text": "They see these greens every day. This book gets you close; they get you closer."
+  }
+ ],
+ "rules_extra": {
+  "title": "Photo stops",
+  "text": "The 7th tee, looking down. The cliff edge before your second on 8. The 18th tee, with the whole hole curving home."
+ },
+ "bring": "Rain jacket, layers, two dry gloves, towel, extra balls.",
+ "memory": {
+  "saw": [
+   "a sea otter",
+   "seals",
+   "deer",
+   "whale spout",
+   "pelicans",
+   "a hole-in-one"
+  ]
+ },
+ "sources": [
+  "**Strategy** follows the public hole notes of the resort and of a longtime Pebble caddie."
+ ],
+ "card_note": "Loser buys lunch",
+ "putting_tip": "**Find the ocean.** That side is usually low.",
+ "putting_extra": {
+  "title": "Rebuilt greens",
+  "text": "6, 8, 11 and 15 were changed after the slope survey in this book. The overall tilt is the same, but small details can be off."
+ },
+ "cover": {
+  "hole": 7,
+  "back": "Eighteen holes by the sea",
+  "back_line": "Opened 1919. Par 72. 6,472 yards from Gold."
+ },
+ "walk": "Out along Stillwater Cove, around the point at 7, back on the cliffs from 8 to 10, inland to 16, then home by the sea."
+}
