@@ -6,7 +6,7 @@
 
 **Your own golf yardage book, for any course in the world.<br>Tell your AI assistant where you play. Print it, staple it, put it in your back pocket.**
 
-[**See a finished book (PDF)**](https://github.com/LotusFlowerRain/yardage-book/releases/latest/download/pebble-beach-example.pdf) &nbsp;&nbsp; [Install](#install) &nbsp;&nbsp; [中文](#中文)
+[**See a finished book (PDF)**](https://github.com/LotusFlowerRain/yardage-book/releases/latest/download/pebble-beach-example.pdf) &nbsp;&nbsp; [Install](#install) &nbsp;&nbsp; [中文](#中文) &nbsp;&nbsp; [Español](#español)
 
 [![Checks](https://github.com/LotusFlowerRain/yardage-book/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/LotusFlowerRain/yardage-book/actions/workflows/checks.yml)
 [![MIT license](https://img.shields.io/badge/license-MIT-1b6b50)](LICENSE)
@@ -74,13 +74,23 @@ A course has to be on [OpenStreetMap](https://www.openstreetmap.org), and most a
 
 ## 中文
 
-告诉 AI 助手你要打哪个球场，它会给你做一本可以打印的个人码数册：每个洞的俯视图、按你自己的球杆安排的打法、障碍距离、果岭坡度、算上高低差的实际距离、当天每个洞的风向，还有记分卡。全世界的球场都可以。
+跟 AI 说一声你要去哪个球场，它就能给你做一本自己的码数册，打印出来揣兜里。每个洞都有俯视图，该用哪支杆、往哪打、过障碍要多少码，都按你自己的距离来算。果岭坡度、高低差和当天的风向也在里面，最后还有一张记分卡。
 
-**安装：** 在终端粘贴上面那一行命令。不用终端的话，[下载 zip](https://github.com/LotusFlowerRain/yardage-book/releases/latest/download/yardage-book.zip)，不要解压，直接上传到 Claude 的 Skills 页面，并在设置里允许代码访问网络。
+**安装：** 把上面那行命令贴到终端里运行。不想用终端，就[下载这个 zip](https://github.com/LotusFlowerRain/yardage-book/releases/latest/download/yardage-book.zip)，别解压，直接传到 Claude 的 Skills 页面。记得在设置里允许代码联网，不然下载不了地图。
 
-**使用：** 直接说，例如"周日 9 点去打 Torrey Pines 南场，白 T，一号木 220，七号铁 140，帮我做一本中文的码数册"。
+**怎么用：** 平时怎么说话就怎么说，比如"周日 9 点去打 Torrey Pines 南场，白 T，一号木 220，七号铁 140，帮我做一本中文的码数册"。
 
-**注意：** 美国球场有航拍图，多数还有果岭坡度。其他国家的球场用手绘风格的地图，果岭上留了格子，可以自己画。
+**美国以外的球场：** 也能做，不过地图是画出来的，不是航拍照片。果岭没有坡度数据，留了格子，你可以下场时自己画。美国的球场有航拍，大部分也有果岭坡度。
+
+## Español
+
+Dile a tu asistente de IA en qué campo juegas y te prepara tu propio libro de yardas, listo para imprimir y llevar en el bolsillo. Cada hoyo se ve desde arriba, con el palo que te toca, a dónde apuntar y cuánto necesitas para pasar los obstáculos, todo según tus distancias. También trae las caídas del green, las cuestas, el viento de ese día y una tarjeta para apuntar los golpes.
+
+**Instalación:** pega en la terminal el comando de arriba. Si no usas la terminal, [descarga el zip](https://github.com/LotusFlowerRain/yardage-book/releases/latest/download/yardage-book.zip) y súbelo sin descomprimir a la página de Skills de Claude. En los ajustes, permite que el código se conecte a internet, porque de ahí saca los mapas.
+
+**Cómo se usa:** pídelo como se lo pedirías a un amigo. Por ejemplo: "El domingo a las 9 juego en Torrey Pines South, desde los tees blancos. Driver 220, hierro 7 140. Hazme un libro de yardas en español".
+
+**Fuera de Estados Unidos:** también funciona, pero los mapas son dibujos y no fotos aéreas. Tampoco hay datos de las caídas del green, así que te deja una cuadrícula para dibujarlas tú. En Estados Unidos hay fotos aéreas y, en la mayoría de los campos, también las caídas.
 
 ## Help make it better
 
@@ -94,4 +104,4 @@ Maps © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors (O
 
 This project is not connected with any golf course. [MIT License](LICENSE)
 
-Made by [Bill](https://github.com/LotusFlowerRain), who also made [Tee-SheePa](https://github.com/LotusFlowerRain/Tee-SheePa), a free pace of play board for golf courses.
+Made by [Bill](https://github.com/LotusFlowerRain).
