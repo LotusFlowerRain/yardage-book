@@ -4,7 +4,7 @@
 
 # Yardage Book
 
-**Your own golf yardage book, for any course in the world.<br>Tell your AI assistant where you play. Print it, staple it, put it in your back pocket.**
+**Make your own golf yardage book for the course you're about to play.<br>Your AI assistant does the work. You print it and staple it.**
 
 [**See a finished book (PDF)**](https://github.com/LotusFlowerRain/yardage-book/releases/latest/download/pebble-beach-example.pdf) &nbsp;&nbsp; [Install](#install) &nbsp;&nbsp; [中文](#中文) &nbsp;&nbsp; [Español](#español)
 
@@ -14,7 +14,7 @@
 
 </div>
 
-I made the first one for my own round at Pebble Beach. It worked out so well that I turned it into a free skill, so that you can make one for your course.
+I made one of these for my own round at Pebble Beach and liked it a lot, so I turned it into a free skill. Now you can make one for wherever you're playing.
 
 ## Install
 
@@ -24,11 +24,13 @@ Paste this into a terminal (needs [Node.js](https://nodejs.org)):
 npx skills add LotusFlowerRain/yardage-book -g
 ```
 
-It works with Claude Code, Codex, Cursor and other agents that support skills. They also need [Python](https://www.python.org) 3.10 or newer on your computer.
+It works in Claude Code, Codex, Cursor and anything else that supports skills. You'll also need [Python](https://www.python.org) 3.10 or newer.
 
-**No terminal?** [Download the zip](https://github.com/LotusFlowerRain/yardage-book/releases/latest/download/yardage-book.zip), do not unzip it, and upload it on the Skills page of the Claude app. Allow network access for code in the settings, because the maps come from the web.
+**No terminal?** [Download the zip](https://github.com/LotusFlowerRain/yardage-book/releases/latest/download/yardage-book.zip) and upload it on the Skills page of the Claude app, still zipped. Then go to settings and let code use the network, or it can't download the maps.
 
 ## Use
+
+Just ask for it. Any of these will do:
 
 > I play Bethpage Black on Saturday at 9:10 from the white tees. Driver 240, 7-iron 155, pitching wedge 120. Make me a yardage book.
 
@@ -36,20 +38,20 @@ It works with Claude Code, Codex, Cursor and other agents that support skills. T
 
 > 周日去打 Torrey Pines 南场，帮我做一本中文的码数册。
 
-It takes your assistant a while, because it downloads the maps, looks up the scorecard and reads what people who know the course say. Then you get three PDFs: Letter, A4, and one for your phone.
+Give it a while. It has to download the maps, find the scorecard and read up on the course. You end up with three PDFs: one for Letter paper, one for A4 and one for your phone.
 
-## What is in it
+## What's in it
 
-- **Every hole from above,** with your shots, your clubs, and what it takes to reach or carry the trouble
-- **What to do** on each tee: aim, the good miss, and the one place not to go
-- **Green maps** that show which way putts roll, and how far it is to the front and back edge
-- **Plays-like distances** with the hill in them
-- **The wind for your tee time,** turned to the direction of every hole
-- Scorecard with your strokes, a map of the walk, a putting cheat sheet, and a page to remember the day
+- A map of every hole with your shots drawn on it, the club for each one, and the yardage to reach or carry the trouble
+- A short plan for each tee: where to aim, which side is fine to miss on, and where you really don't want to be
+- Green maps with the front and back numbers and which way putts break
+- Distances adjusted for uphill and downhill
+- The wind forecast for your tee time, shown for each hole
+- A scorecard with your strokes marked, a course map, a putting cheat sheet, and a page for notes about the day
 
 ![The weather brief, the rules for the course, the course map and the putting page](docs/images/pages.webp)
 
-The book is 9.5 x 16.5 cm, so it fits a normal yardage book cover. The first page of the PDF shows how to print and staple it.
+It's 9.5 x 16.5 cm and fits a normal yardage book cover. Page one of the PDF tells you how to print and staple it.
 
 ## Which courses work?
 
@@ -57,20 +59,20 @@ The book is 9.5 x 16.5 cm, so it fits a normal yardage book cover. The first pag
 |---|---|---|
 | Holes, bunkers, greens, distances | yes | yes |
 | Maps | aerial photo | drawn |
-| Hills | exact | rough |
-| Slopes on the greens | most courses | no, there is a grid to draw on |
+| Elevation | accurate | rough |
+| Slopes on the greens | most courses | no, but there's a grid to draw your own |
 | Wind | yes | yes |
 
-A course has to be on [OpenStreetMap](https://www.openstreetmap.org), and most are. If a hole is missing, the skill can add it from a few points on the map.
+The course has to be on [OpenStreetMap](https://www.openstreetmap.org). Most are. If one hole is missing, the skill can add it from a few points on the map.
 
 ![Three holes of the Old Course in St Andrews, drawn from the map](docs/images/drawn.webp)
 
 ## Good to know
 
-- **Free, without keys or accounts.** The maps are public data. The work runs on your own assistant and counts toward your own plan.
-- **Private.** Your name, tee time and clubs stay on your side. The map and weather servers only see which course it is.
-- **Check it before you trust it.** Distances are usually good to 3 yards, but an AI wrote the words. Greens change, and so do tees. The caddie is always right.
-- **Rules.** The pages and green maps fit the size limits of Rule 4.3a. Some competitions only allow books they approve, so ask first.
+- **It's free.** The maps are public data, and you don't need a key or an account for them. The AI part runs on your own plan and uses your own tokens.
+- **Your details stay with your assistant.** The map and weather sites can see which course you looked up, but not your name, tee time or clubs.
+- **Double check the numbers.** They're usually within 3 yards, but AI wrote the advice, and tees and greens get moved around. If your caddie disagrees with the book, go with the caddie.
+- **Playing in a competition?** The pages and green maps fit the size limits in Rule 4.3a, but some events only allow books they've approved. Ask first.
 
 ## 中文
 
@@ -94,14 +96,14 @@ Dile a tu asistente de IA en qué campo juegas y te prepara tu propio libro de y
 
 ## Help make it better
 
-Found a wrong distance, or a course that fails? [Open an issue](https://github.com/LotusFlowerRain/yardage-book/issues) with the name of the course. Photos of printed books are welcome too.
+If a distance is wrong or a course won't build, [open an issue](https://github.com/LotusFlowerRain/yardage-book/issues) and tell me which course. And if you print one, I'd love to see a photo.
 
-For developers: the tests run with `python -m unittest discover tests` and need no web access. [`examples/pebble-beach`](examples/pebble-beach) has the file behind the book on top of this page.
+To run the tests, use `python -m unittest discover tests`. They work offline. The file behind the Pebble Beach book above is in [`examples/pebble-beach`](examples/pebble-beach).
 
 ## Thanks
 
 Maps © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors (ODbL). Photos and heights from the USGS and USDA. Heights outside the USA from the [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) on AWS. Forecast from [Open-Meteo](https://open-meteo.com) (CC BY 4.0). Fonts: IBM Plex Sans and Cormorant Garamond (OFL).
 
-This project is not connected with any golf course. [MIT License](LICENSE)
+I'm not affiliated with any of the courses. [MIT License](LICENSE)
 
 Made by [Bill](https://github.com/LotusFlowerRain).
