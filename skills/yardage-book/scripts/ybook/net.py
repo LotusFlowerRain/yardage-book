@@ -7,7 +7,7 @@ import urllib.request
 
 from . import __version__
 
-AGENT = f"yardage-book-skill/{__version__}"
+AGENT = f"yardage-book-skill/{__version__} (+https://github.com/LotusFlowerRain/yardage-book)"
 
 
 def request(url, data=None, timeout=120, tries=4):

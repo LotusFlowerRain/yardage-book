@@ -560,7 +560,9 @@
  "cover": {
   "hole": 7,
   "back": "Eighteen holes by the sea",
-  "back_line": "Opened 1919. Par 72. 6,472 yards from Gold."
+  "back_line": "Opened 1919. Par 72. 6,472 yards from Gold.",
+  "photo": "cover-photo.jpg",
+  "credit": "Photo: Carol M. Highsmith, Public domain, Wikimedia Commons"
  },
  "walk": "Out along Stillwater Cove, around the point at 7, back on the cliffs from 8 to 10, inland to 16, then home by the sea."
 }

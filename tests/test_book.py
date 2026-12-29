@@ -244,6 +244,26 @@ class Print(unittest.TestCase):
         self.assertLessEqual(W, 4.25 * 25.4)
         self.assertLessEqual(H, 7 * 25.4)
 
+    def test_cover_with_photo_and_logo(self):
+        from PIL import Image, ImageDraw
+        from ybook import maps
+        data = made_up_course(4)
+        with tempfile.TemporaryDirectory() as folder:
+            Image.new("RGB", (1200, 800), "#6a9a5b").save(os.path.join(folder, "photo.jpg"))
+            logo = Image.new("RGB", (300, 300), "white")
+            ImageDraw.Draw(logo).ellipse((40, 40, 260, 260), outline="#0b2a6b", width=30)
+            logo.save(os.path.join(folder, "logo.jpg"))
+            stamp = np.asarray(maps.stamp(os.path.join(folder, "logo.jpg")))
+            self.assertLess(stamp[stamp.shape[0] // 2, stamp.shape[1] // 2, 3], 20, "white inside a logo must stay see-through")
+            self.assertGreater(stamp[stamp.shape[0] // 2, 5, 3], 200, "the dark ring must print")
+            b = made_up_book(data)
+            b["cover"] = {"photo": "photo.jpg", "logo": "logo.jpg", "credit": "Photo: Someone, CC BY 4.0, Wikimedia Commons"}
+            book = Book(course_with_hills(data, b), None, folder)
+            files = make.build(book, folder, ("letter",))
+            from pypdf import PdfReader
+            self.assertIn("Someone", PdfReader(files[0]).pages[0].extract_text())
+            self.assertEqual(book.problems, [])
+
     def test_a_map_lies_above_its_plan(self):
         for holes in (9, 18):
             data = made_up_course(holes)

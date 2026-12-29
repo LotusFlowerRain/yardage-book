@@ -120,11 +120,12 @@
 ## Cover
 
 ```json
-{"cover": {"title": "Pebble Beach", "line": "Sam and Alex", "date_line": "March 14, 2027", "hole": 7, "photo": "mine.jpg", "logo": "mine.png", "back": "Eighteen holes by the sea", "back_line": "Opened 1919. Par 72."}}
+{"cover": {"title": "Pebble Beach", "line": "Sam and Alex", "date_line": "March 14, 2027", "photo": "cover-photo.jpg", "credit": "Photo: Jane Doe, CC BY-SA 4.0, Wikimedia Commons", "logo": "logo.png", "wordmark": "letters.png", "hole": 7, "back": "Eighteen holes by the sea", "back_line": "Opened 1919. Par 72."}}
 ```
 
-- `hole` picks the hole on the cover. Without it the script takes one with a lot of water and sand.
-- `photo` and `logo` are files in the work folder that the player gave you. Never take them from the web.
+- `photo` fills the top of the cover. `yardage.py photo` sets it and `credit` for you. A photo the player gave you needs no credit.
+- `logo` sits under the photo, `wordmark` replaces the typed name. Both are printed in one light colour, so any PNG or JPEG works.
+- `hole` picks the hole on the cover when there is no photo. Without it the script takes one with a lot of water and sand.
 
 ## Another language
 

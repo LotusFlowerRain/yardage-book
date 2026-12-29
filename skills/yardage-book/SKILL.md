@@ -2,8 +2,8 @@
 name: yardage-book
 description: "Make a personal, printable golf yardage book for any course in the world: every hole from above with shot lines, carries and hazards, green slope maps, plays-like distances, a plan with the player's own clubs, the wind for the day, scorecard, and print-ready PDFs in Letter and A4. Use it whenever someone is about to play a golf course and wants a yardage book, course guide, hole-by-hole strategy, caddie notes, pin or green maps, a game plan, or a golf gift, even if they never say 'yardage book', for example 'I play Bethpage on Saturday, help me prepare', 'which club off each tee at Torrey Pines', or 'make something nice for my dad's round at St Andrews'. Also for 码数册, 球场攻略, 果岭图, 下场攻略, libro de yardas, carnet de parcours, Birdiebook. Not for tee time bookings, swing lessons, or handicap questions on their own."
 metadata:
-  version: "1.0.0"
-  updated: "2026-12-26"
+  version: "1.1.0"
+  updated: "2026-12-29"
 ---
 
 # Yardage Book
@@ -55,6 +55,19 @@ python scripts/yardage.py facts pebble
 ```
 
 If a hole is very different on the card and on the map, or `facts` prints a NOTE, the map may have the holes in another order, or the hole was changed. Sort that out before you write a word about it.
+
+## 3b. Dress the cover
+
+The cover has a photo of the course across the top, the club's logo, and the name. Find a free photo:
+
+```
+python scripts/yardage.py photos "Pebble Beach Golf Links"
+python scripts/yardage.py photo pebble "File:Pebble Beach 18th hole.jpg"
+```
+
+`photos` lists pictures from Wikimedia Commons, which anyone may print as long as the photographer is named. Open a few of the `look` links and pick the shot the course is known for: the island green, the cliff hole, the bridge. A wide view beats people posing. `photo` saves it and writes the credit into `book.json`, and the cover prints that credit. If Commons has nothing, skip it: the cover then uses the aerial photo or the map.
+
+For the logo, a picture the player gives you is best. Otherwise the club's Wikipedia article or its own website usually has one. Save it in the work folder and set `cover.logo` (and `cover.wordmark` for a wide lettering logo). Any colours work: the book prints it in one light colour, so a PNG or a JPEG on white is fine, an SVG is not. A logo belongs to the club, so it is fine in the player's own copy, but leave it out of anything you publish.
 
 Then build once (step 6) and look at the maps, before you write anything. Trees on a corner, canyons, and the real size of a bunker are only in the picture.
 
@@ -108,5 +121,5 @@ Give them `print-letter.pdf` or `print-a4.pdf` for the printer and `yardage-book
 ## Things to keep in mind
 
 - **Names, tee times and club distances stay in the work folder.** Only the course's position goes to the map and weather servers.
-- **No logos and no photos from the web.** A course logo is a trademark, and a photo has a photographer. The cover is made from the aerial photo or the map. If the player hands you a picture for their own copy, use `cover`, and tell them not to publish that copy.
+- **Photos only from `yardage.py photos`, or from the player.** Other photos on the web have owners. Keep the credit that `photo` writes.
 - Keep the credits page. OpenStreetMap asks for it.

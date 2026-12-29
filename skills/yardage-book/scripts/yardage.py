@@ -5,6 +5,8 @@
   yardage.py find --near 36.57,-121.95     courses around a place
   yardage.py fetch way/123 FOLDER          map, photo and heights of a course
   yardage.py facts FOLDER                  the numbers of every hole, to write the plan from
+  yardage.py photos "Course name"          free photos of the course for the cover (Wikimedia Commons)
+  yardage.py photo FOLDER "File:..."       put one of them on the cover, with its credit
   yardage.py build FOLDER                  the PDFs, a check, and pictures of all pages
 """
 import argparse
@@ -29,7 +31,7 @@ for module, package in (("numpy", "numpy"), ("PIL", "pillow"), ("reportlab", "re
 if MISSING:
     raise SystemExit(f"Please install first: {sys.executable} -m pip install {' '.join(MISSING)}")
 
-from ybook import checks, fetch, make, osm, plan  # noqa: E402
+from ybook import checks, fetch, make, osm, photos, plan  # noqa: E402
 from ybook.pages import Book  # noqa: E402
 
 
@@ -91,6 +93,19 @@ def cmd_facts(a):
     checks.facts(course, weather, [int(n) for n in a.holes.split(",")] if a.holes else None)
 
 
+def cmd_photos(a):
+    found = photos.find(" ".join(a.name), a.more or "")
+    for r in found[:a.limit]:
+        print(f"{r['file']}\n    {r['w']}x{r['h']}  {r['license']}  by {r['by'] or '?'}\n    look: {r['look']}")
+    if not found:
+        print("No free photos found. Try the club's name in other words, or build without one: the cover then uses the aerial photo or the map.")
+
+
+def cmd_photo(a):
+    path, credit = photos.take(a.folder, a.file)
+    print(f"Saved {path}\n{credit}\nOpen the picture and check that it shows this course.")
+
+
 def cmd_build(a):
     course, weather = open_book(a.folder, not a.keep_forecast)
     book = Book(course, weather, a.folder)
@@ -131,6 +146,15 @@ def main():
     f.add_argument("folder")
     f.add_argument("--holes", help="such as 1,2,3")
     f.set_defaults(run=cmd_facts)
+    f = s.add_parser("photos", help="free cover photos of a course")
+    f.add_argument("name", nargs="+")
+    f.add_argument("--more", help="extra search words, such as '7th hole'")
+    f.add_argument("--limit", type=int, default=15)
+    f.set_defaults(run=cmd_photos)
+    f = s.add_parser("photo", help="use one photo on the cover")
+    f.add_argument("folder")
+    f.add_argument("file", help="such as 'File:Pebble Beach 18th hole.jpg'")
+    f.set_defaults(run=cmd_photo)
     f = s.add_parser("build", help="make the PDFs")
     f.add_argument("folder")
     f.add_argument("--paper", choices=["letter", "a4", "both"], default="both")

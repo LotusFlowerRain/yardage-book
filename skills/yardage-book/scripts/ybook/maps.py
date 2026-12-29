@@ -239,13 +239,8 @@ def cover_picture(course, w, h, photo=None, dpi=300):
     aerial photo in dark green, or the course as a night map."""
     size = (round(w / 25.4 * dpi), round(h / 25.4 * dpi))
     if photo:
-        im = Image.open(photo).convert("RGB")
-        k = max(size[0] / im.width, size[1] / im.height)
-        im = im.resize((math.ceil(im.width * k), math.ceil(im.height * k)), Image.LANCZOS)
-        x, y = (im.width - size[0]) // 2, (im.height - size[1]) // 2
-        a = np.asarray(im.crop((x, y, x + size[0], y + size[1])), np.float32)
-        top, low, much = .72, .62, 1
-    elif course.grids.get("photo") is not None and course.book.get("map") != "drawn":
+        return hero_picture(photo, size)
+    if course.grids.get("photo") is not None and course.book.get("map") != "drawn":
         hole = course.holes.get(course.book.get("cover", {}).get("hole")) or prettiest(course)
         line = [tuple(p) for p in hole["line"]]
         view = View(along(line, path_length(line) * .55), unit(line[0], line[-1]), h * .62 / max(path_length(line), 330), w, h)
@@ -264,6 +259,56 @@ def cover_picture(course, w, h, photo=None, dpi=300):
     a = a * much
     a = a * (1 - np.clip(veil, 0, .9)) + np.array(rgb("#12372a"), np.float32) * np.clip(veil, 0, .9)
     return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
+
+
+HERO = .56  # the part of the cover that the photo fills, from the top
+
+
+def hero_picture(photo, size, focus=.5):
+    """A photo across the top of the cover that fades into the dark green below, where
+    the name of the course stands."""
+    pw, ph = size[0], round(size[1] * HERO)
+    im = Image.open(photo).convert("RGB")
+    k = max(pw / im.width, ph / im.height)
+    im = im.resize((math.ceil(im.width * k), math.ceil(im.height * k)), Image.LANCZOS)
+    x = round((im.width - pw) * focus)
+    y = (im.height - ph) // 2
+    top = np.asarray(im.crop((x, y, x + pw, y + ph)), np.float32)
+    green = np.array(rgb("#12372a"), np.float32)
+    t = np.linspace(0, 1, ph)[:, None, None]
+    fade = np.clip((t - .5) / .5, 0, 1) ** 1.2 + np.clip(1 - t / .14, 0, 1) * .35  # dark at the very top for the staple strip
+    top = top * (1 - fade) + green * fade
+    a = np.empty((size[1], size[0], 3), np.float32)
+    a[:] = green
+    a[:ph] = top
+    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
+
+
+def stamp(path, color="#f4ecd8", out=None):
+    """A logo in one light color, as if it were pressed into the cover. Dark or white
+    backgrounds become see-through, so a JPEG works as well as a PNG."""
+    im = Image.open(path)
+    im.load()
+    if im.mode in ("P", "LA") or "transparency" in im.info:
+        im = im.convert("RGBA")
+    a = np.asarray(im.convert("RGBA"), np.float32) / 255
+    alpha = a[..., 3]
+    light = a[..., :3] @ np.array([.3, .59, .11], np.float32)
+    ink = light[alpha > .5]
+    if len(ink) and (ink < .55).mean() < .03 and alpha.min() < .5:  # a light logo made for dark backgrounds
+        pass
+    else:  # dark parts become the light stamp, white parts become see-through
+        dark = np.percentile(ink, 5) if len(ink) else 0
+        alpha = alpha * np.clip((.9 - light) / max(.2, .9 - dark) * 1.15, 0, 1)
+    ys, xs = np.nonzero(alpha > .05)
+    if len(xs):
+        alpha = alpha[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+    c = np.array(rgb(color), np.float32)
+    rgba = np.dstack([np.broadcast_to(c, alpha.shape + (3,)), alpha * 255])
+    img = Image.fromarray(rgba.astype(np.uint8), "RGBA")
+    if out:
+        img.save(out)
+    return img
 
 
 def prettiest(course):

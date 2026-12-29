@@ -6,7 +6,7 @@
 
 **Make your own golf yardage book for the course you're about to play.<br>Your AI assistant does the work. You print it and staple it.**
 
-[**See a finished book (PDF)**](https://github.com/LotusFlowerRain/yardage-book/releases/latest/download/pebble-beach-example.pdf) &nbsp;&nbsp; [Install](#install) &nbsp;&nbsp; [中文](#中文) &nbsp;&nbsp; [Español](#español)
+[**See a finished book (PDF)**](https://github.com/LotusFlowerRain/yardage-book/releases/latest/download/pebble-beach-example.pdf) &nbsp;&nbsp; [Copy and paste](#the-easy-way) &nbsp;&nbsp; [Install](#install) &nbsp;&nbsp; [中文](#中文) &nbsp;&nbsp; [Español](#español)
 
 [![Checks](https://github.com/LotusFlowerRain/yardage-book/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/LotusFlowerRain/yardage-book/actions/workflows/checks.yml)
 [![MIT license](https://img.shields.io/badge/license-MIT-1b6b50)](LICENSE)
@@ -16,9 +16,23 @@
 
 I made one of these for my own round at Pebble Beach and liked it a lot, so I turned it into a free skill. Now you can make one for wherever you're playing.
 
+## The easy way
+
+Copy this and paste it into your AI assistant:
+
+```
+Make me a golf yardage book with this free skill: https://github.com/LotusFlowerRain/yardage-book
+Download https://github.com/LotusFlowerRain/yardage-book/releases/latest/download/yardage-book.zip, unzip it, then read yardage-book/SKILL.md and follow it step by step.
+Before you start, ask me which course I'm playing and when, which tees, and how far I hit my clubs. When it's done, give me the PDF.
+```
+
+It asks you a few questions, and a few minutes later you get the book.
+
+Your assistant has to be able to run code and go online, because it downloads the maps and makes the PDF itself. Claude does (turn on code and network access in settings), and so do Claude Code, Codex, Cursor and Gemini CLI. A chat app that can only talk can't build it.
+
 ## Install
 
-Paste this into a terminal (needs [Node.js](https://nodejs.org)):
+If you'll make more than one, install it once. Paste this into a terminal (needs [Node.js](https://nodejs.org)):
 
 ```
 npx skills add LotusFlowerRain/yardage-book -g
@@ -78,6 +92,16 @@ The course has to be on [OpenStreetMap](https://www.openstreetmap.org). Most are
 
 跟 AI 说一声你要去哪个球场，它就能给你做一本自己的码数册，打印出来揣兜里。每个洞都有俯视图，该用哪支杆、往哪打、过障碍要多少码，都按你自己的距离来算。果岭坡度、高低差和当天的风向也在里面，最后还有一张记分卡。
 
+**最简单的用法：** 复制下面这段，贴给你的 AI：
+
+```
+用这个免费的 skill 帮我做一本高尔夫码数册：https://github.com/LotusFlowerRain/yardage-book
+先下载 https://github.com/LotusFlowerRain/yardage-book/releases/latest/download/yardage-book.zip 并解压，然后读 yardage-book/SKILL.md，一步一步照着做。
+开始前先问我：打哪个球场、哪天几点、打哪个 T 台、每支杆打多远。做好后把 PDF 发给我，书用中文。
+```
+
+AI 得能运行代码、能上网，因为地图要它自己下载，PDF 也要它自己生成。Claude 可以（在设置里打开代码和联网），Claude Code、Codex、Cursor、Gemini CLI 也行。只能聊天、不能跑代码的 App 做不了。
+
 **安装：** 把上面那行命令贴到终端里运行。不想用终端，就[下载这个 zip](https://github.com/LotusFlowerRain/yardage-book/releases/latest/download/yardage-book.zip)，别解压，直接传到 Claude 的 Skills 页面。记得在设置里允许代码联网，不然下载不了地图。
 
 **怎么用：** 平时怎么说话就怎么说，比如"周日 9 点去打 Torrey Pines 南场，白 T，一号木 220，七号铁 140，帮我做一本中文的码数册"。
@@ -87,6 +111,16 @@ The course has to be on [OpenStreetMap](https://www.openstreetmap.org). Most are
 ## Español
 
 Dile a tu asistente de IA en qué campo juegas y te prepara tu propio libro de yardas, listo para imprimir y llevar en el bolsillo. Cada hoyo se ve desde arriba, con el palo que te toca, a dónde apuntar y cuánto necesitas para pasar los obstáculos, todo según tus distancias. También trae las caídas del green, las cuestas, el viento de ese día y una tarjeta para apuntar los golpes.
+
+**Lo más fácil:** copia esto y pégalo en tu asistente de IA:
+
+```
+Hazme un libro de yardas de golf con esta skill gratuita: https://github.com/LotusFlowerRain/yardage-book
+Descarga https://github.com/LotusFlowerRain/yardage-book/releases/latest/download/yardage-book.zip, descomprímelo, lee yardage-book/SKILL.md y síguelo paso a paso.
+Antes de empezar, pregúntame en qué campo juego y cuándo, desde qué tees y cuánto pego con cada palo. Al terminar, dame el PDF, en español.
+```
+
+Tu asistente tiene que poder ejecutar código y conectarse a internet, porque baja los mapas y arma el PDF por su cuenta. Claude puede (activa el código y la red en los ajustes), y también Claude Code, Codex, Cursor y Gemini CLI. Una app que solo chatea no puede hacerlo.
 
 **Instalación:** pega en la terminal el comando de arriba. Si no usas la terminal, [descarga el zip](https://github.com/LotusFlowerRain/yardage-book/releases/latest/download/yardage-book.zip) y súbelo sin descomprimir a la página de Skills de Claude. En los ajustes, permite que el código se conecte a internet, porque de ahí saca los mapas.
 
@@ -102,7 +136,7 @@ To run the tests, use `python -m unittest discover tests`. They work offline. Th
 
 ## Thanks
 
-Maps © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors (ODbL). Photos and heights from the USGS and USDA. Heights outside the USA from the [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) on AWS. Forecast from [Open-Meteo](https://open-meteo.com) (CC BY 4.0). Fonts: IBM Plex Sans and Cormorant Garamond (OFL).
+Maps © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors (ODbL). Photos and heights from the USGS and USDA. Heights outside the USA from the [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) on AWS. Forecast from [Open-Meteo](https://open-meteo.com) (CC BY 4.0). Fonts: IBM Plex Sans, Playfair Display and Cinzel (OFL). Cover photos from [Wikimedia Commons](https://commons.wikimedia.org), credited on the cover.
 
 I'm not affiliated with any of the courses. [MIT License](LICENSE)
 

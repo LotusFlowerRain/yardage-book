@@ -145,37 +145,56 @@ class Book:
     def cover(self, p, bleed=0):
         c = self.b.get("cover") or {}
         w, h = W + 2 * bleed, H + 2 * bleed
-        photo = c.get("photo")
-        if photo and not os.path.isabs(photo):
-            photo = os.path.join(self.folder, photo)
+        mine = lambda f: f and (f if os.path.isabs(f) else os.path.join(self.folder, f))
+        photo, logo, mark = mine(c.get("photo")), mine(c.get("logo")), mine(c.get("wordmark"))
         p.image(self.picture("cover", lambda: maps.cover_picture(self.course, 101, 171, photo)), -bleed, -bleed, w, h)
         p.rect(-bleed, -bleed, w, STRIP + bleed, fill=GREEN)
         for x in (W / 2 - 21, W / 2 + 21):
             p.line([(x - 2.2, 6.7), (x + 2.2, 6.7)], "#ffffff", .3)
-        cream, y = "#f4ecd8", 37
+        cream, gold = "#f4ecd8", "#cfae62"
         name = c.get("title") or self.b.get("course") or self.course.data["name"]
-        logo = c.get("logo")
+        # With a photo, the name sits below it. Without, near the top as before.
+        y = 171 * maps.HERO + 15 if photo else 34
         if logo:
-            logo = logo if os.path.isabs(logo) else os.path.join(self.folder, logo)
-            p.image(logo, W / 2 - 15, 19, 30, 30)
-            y = 60
-        size = 27
-        while size > 17 and max((width(w, "h", size) for w in name.split()), default=0) > 78:
-            size -= 1
-        rows = wrap(name, 78, size, "h", "h")
-        if not logo:
-            for row in rows:
-                p.text(W / 2, y, "".join(t for t, _ in row).strip(), size, "h", cream, "center")
-                y += size * PT * 1.06
-            y += 4.5
-        p.text(W / 2, y, self.t["book"], 22 if logo else 11.5, "h", cream, "center", space=1.2 if logo else 2.6)
-        p.line([(W / 2 - 13, y + 4.4), (W / 2 + 13, y + 4.4)], "#cfae62", .25)
+            art = self.picture_png("logo", lambda: maps.stamp(logo, cream))
+            lw, lh = fit_box(art, 30, 19 if photo else 24)
+            ly = 171 * maps.HERO - 3 - 1 if photo else STRIP + 9
+            p.image(art, W / 2 - lw / 2, ly, lw, lh)
+            y = ly + lh + 3
+        if mark:
+            art = self.picture_png("wordmark", lambda: maps.stamp(mark, cream))
+            mw, mh = fit_box(art, 72, 18)
+            p.image(art, W / 2 - mw / 2, y + 2, mw, mh)
+            y += mh + 9
+        else:
+            size = 22
+            while size > 13 and max((width(t, "c", size) for t in name.split()), default=0) > 80:
+                size -= 1
+            for row in wrap(name.upper(), 80, size, "c", "c"):
+                y += size * PT * 1.02
+                p.text(W / 2, y, "".join(t for t, _ in row).strip(), size, "c", cream, "center")
+            y += 6.6
+        p.line([(W / 2 - 16, y - 2.4), (W / 2 - 3, y - 2.4)], gold, .25)
+        p.dot(W / 2, y - 2.4, .55, fill=gold)
+        p.line([(W / 2 + 3, y - 2.4), (W / 2 + 16, y - 2.4)], gold, .25)
+        p.text(W / 2, y + 3.4, self.t["book"], 8.6, "c", gold, "center", space=2.4)
         who = c.get("line") or " & ".join(self.b.get("players") or [])
         if who:
-            p.text(W / 2, 151.5, who, 15.8, "h", cream, "center", space=.35)
+            p.text(W / 2, 148.5, who, 13.5, "h", cream, "center", space=.2)
         when = c.get("date_line") or (nice_day(self.b["date"], True) if self.b.get("date") else "")
         if when:
-            p.text(W / 2, 156.9, when, 9.7, "i", cream, "center")
+            p.text(W / 2, 154.2, when, 9.2, "i", cream, "center")
+        if c.get("credit"):
+            p.text(W / 2, 161.6, c["credit"][:90], 4.6, "r", "#9fb3a6", "center")
+
+    def picture_png(self, name, make):
+        """Like picture, for art that needs its see-through parts."""
+        if name not in self.art:
+            path = os.path.join(self.folder, "pictures", name + ".png")
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            make().save(path)
+            self.art[name] = path
+        return self.art[name]
 
     def how(self, p, bleed=0):
         t, tee = self.t, self.main
@@ -866,6 +885,8 @@ class Book:
                 items.append(f"**Hills** come from a coarse height model ({d['heights']['credit']}). It is too coarse for greens.")
         if self.weather:
             items.append(f"**Weather** is the forecast of {self.weather['credit']}, read {read_at(self.weather)}.")
+        if (self.b.get("cover") or {}).get("credit"):
+            items.append(f"**Cover:** {self.b['cover']['credit'].replace('Photo: ', 'photo by ')}.")
         items += [q for q in self.b.get("sources") or []]
         y = p.bullets(L, y, R - L, items, 8.5, 3.6, 1.1) + 2.2
         p.text(L, y, t["legal"], 10.1, "b", RED)
@@ -907,6 +928,14 @@ class Book:
         for line in self.t["sticker"].split("\n"):
             p.text(W / 2, y, line, 8, "i", "#7d6a3c", "center")
             y += 3.6
+
+
+def fit_box(path, w, h):
+    """The size of a picture shrunk to fit in w by h millimetres."""
+    from PIL import Image
+    with Image.open(path) as im:
+        k = min(w / im.width, h / im.height)
+        return im.width * k, im.height * k
 
 
 def card_length(h, tee):
