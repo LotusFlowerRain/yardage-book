@@ -14,7 +14,7 @@ PT = 25.4 / 72
 GREEN, RED, GOLD, INK, GREY, BLUE, OK = "#12372a", "#b3262b", "#f8efd3", "#1b2420", "#4a574f", "#1f5e80", "#2e7d4f"
 LINE = "#b9c4b4"
 FONTS = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "assets", "fonts")
-FILES = {"r": "Sans-Regular", "m": "Sans-Medium", "s": "Sans-SemiBold", "b": "Sans-Bold", "h": "Serif", "i": "SerifItalic", "c": "Caps"}
+FILES = {"r": "Sans-Regular", "m": "Sans-Medium", "s": "Sans-SemiBold", "b": "Sans-Bold", "h": "Serif", "i": "SerifItalic"}
 # Fonts for names and notes in scripts that the book fonts do not have, such as Chinese, Korean, Greek or Thai.
 SYSTEM = [
     "C:/Windows/Fonts/msyh.ttc", "C:/Windows/Fonts/malgun.ttf", "C:/Windows/Fonts/YuGothM.ttc", "C:/Windows/Fonts/segoeui.ttf", "C:/Windows/Fonts/LeelawUI.ttf",

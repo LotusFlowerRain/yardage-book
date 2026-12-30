@@ -154,7 +154,7 @@ To run the tests, use `python -m unittest discover tests`. They work offline. Th
 
 ## Thanks
 
-Maps © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors (ODbL). Photos and heights from the USGS and USDA. Heights outside the USA from the [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) on AWS. Forecast from [Open-Meteo](https://open-meteo.com) (CC BY 4.0). Fonts: IBM Plex Sans, Playfair Display and Cinzel (OFL). Cover photos from [Wikimedia Commons](https://commons.wikimedia.org), credited on the cover.
+Maps © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors (ODbL). Photos and heights from the USGS and USDA. Heights outside the USA from the [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) on AWS. Forecast from [Open-Meteo](https://open-meteo.com) (CC BY 4.0). Fonts: IBM Plex Sans and Libre Caslon (OFL). Cover photos from [Wikimedia Commons](https://commons.wikimedia.org), credited on the cover.
 
 I'm not affiliated with any of the courses. [MIT License](LICENSE)
 

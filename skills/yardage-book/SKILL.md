@@ -2,7 +2,7 @@
 name: yardage-book
 description: "Make a personal, printable golf yardage book for any course in the world: every hole from above with shot lines, carries and hazards, green slope maps, plays-like distances, a plan with the player's own clubs, the wind for the day, scorecard, and print-ready PDFs in Letter and A4. Use it whenever someone is about to play a golf course and wants a yardage book, course guide, hole-by-hole strategy, caddie notes, pin or green maps, a game plan, or a golf gift, even if they never say 'yardage book', for example 'I play Bethpage on Saturday, help me prepare', 'which club off each tee at Torrey Pines', or 'make something nice for my dad's round at St Andrews'. Also for 码数册, 球场攻略, 果岭图, 下场攻略, libro de yardas, carnet de parcours, Birdiebook. Not for tee time bookings, swing lessons, or handicap questions on their own."
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   updated: "2026-12-29"
 ---
 

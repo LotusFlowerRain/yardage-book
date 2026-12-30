@@ -168,16 +168,16 @@ class Book:
             y += mh + 9
         else:
             size = 22
-            while size > 13 and max((width(t, "c", size) for t in name.split()), default=0) > 80:
+            while size > 13 and max((width(t, "h", size) for t in name.split()), default=0) > 80:
                 size -= 1
-            for row in wrap(name.upper(), 80, size, "c", "c"):
+            for row in wrap(name.upper(), 80, size, "h", "h"):
                 y += size * PT * 1.02
-                p.text(W / 2, y, "".join(t for t, _ in row).strip(), size, "c", cream, "center")
+                p.text(W / 2, y, "".join(t for t, _ in row).strip(), size, "h", cream, "center")
             y += 6.6
         p.line([(W / 2 - 16, y - 2.4), (W / 2 - 3, y - 2.4)], gold, .25)
         p.dot(W / 2, y - 2.4, .55, fill=gold)
         p.line([(W / 2 + 3, y - 2.4), (W / 2 + 16, y - 2.4)], gold, .25)
-        p.text(W / 2, y + 3.4, self.t["book"], 8.6, "c", gold, "center", space=2.4)
+        p.text(W / 2, y + 3.4, self.t["book"], 8.6, "h", gold, "center", space=2.4)
         who = c.get("line") or " & ".join(self.b.get("players") or [])
         if who:
             p.text(W / 2, 148.5, who, 13.5, "h", cream, "center", space=.2)
