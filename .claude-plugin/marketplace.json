@@ -1,0 +1,14 @@
+{
+  "name": "yardage-book",
+  "description": "The Yardage Book skill: a printable golf yardage book for any course",
+  "owner": {
+    "name": "LotusFlowerRain"
+  },
+  "plugins": [
+    {
+      "name": "yardage-book",
+      "source": "./",
+      "description": "Make a printable golf yardage book for any course, planned around how far you hit each club."
+    }
+  ]
+}

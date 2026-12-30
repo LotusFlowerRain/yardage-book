@@ -1,0 +1,13 @@
+{
+  "name": "yardage-book",
+  "version": "1.1.1",
+  "description": "Make a printable golf yardage book for any course: a map of every hole, a plan for each shot with your own clubs, green slopes, elevation and the wind for your tee time.",
+  "author": {
+    "name": "LotusFlowerRain",
+    "url": "https://github.com/LotusFlowerRain"
+  },
+  "homepage": "https://github.com/LotusFlowerRain/yardage-book",
+  "repository": "https://github.com/LotusFlowerRain/yardage-book",
+  "license": "MIT",
+  "keywords": ["golf", "yardage-book", "course-map", "pdf", "openstreetmap"]
+}
