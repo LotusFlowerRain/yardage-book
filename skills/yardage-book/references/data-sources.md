@@ -8,6 +8,7 @@ No keys, no accounts. Every source is free and public.
 | Aerial photo, about half a metre | USGS and USDA (NAIP) | USA | public domain |
 | Heights, one metre laser survey | USGS 3D Elevation Program | most of the USA | public domain |
 | Heights, coarse | Terrain tiles on AWS | the world | open, see the credits page |
+| Cover photo | Wikimedia Commons | famous courses, as far as people uploaded photos | differs by photo, credit needed |
 | Forecast | Open-Meteo | the world, 15 days ahead | CC BY 4.0, free for private use |
 
 The credits page of the book names them. Keep it.
@@ -26,6 +27,8 @@ basemap.nationalmap.gov
 elevation.nationalmap.gov
 s3.amazonaws.com
 api.open-meteo.com
+commons.wikimedia.org
+upload.wikimedia.org
 pypi.org
 files.pythonhosted.org
 ```
