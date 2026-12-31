@@ -6,6 +6,7 @@ import re
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 import numpy as np
 
@@ -214,6 +215,19 @@ class Map(unittest.TestCase):
         self.assertEqual([len(s["holes"]) for s in found], [9, 9])
         self.assertEqual(len({s["name"] for s in found}), 2)
 
+    def test_the_last_holes_can_be_missing(self):
+        def notes(numbers):
+            elements = [self.element(1, {"leisure": "golf_course", "name": "Club"}, [(0, 0), (.03, 0), (.03, .03), (0, .03), (0, 0)])]
+            for n in numbers:
+                y = .002 + n * .0005
+                elements.append(self.element(10 + n, {"golf": "hole", "ref": str(n), "par": "4"}, [(.002, y), (.005, y)]))
+            with tempfile.TemporaryDirectory() as folder, mock.patch.object(osm, "download", return_value=elements), mock.patch.object(fetch, "heights"):
+                return " ".join(n for n in fetch.course("way/1", folder, aerial=False)["notes"] if n.startswith("Not on the map"))
+        self.assertIn("[11, 12, 13, 14, 15, 16, 18]", notes([*range(1, 11), 17]))
+        self.assertIn("[17, 18]", notes(range(1, 17)))
+        for whole in (9, 12, 18):
+            self.assertEqual(notes(range(1, whole + 1)), "")
+
     def test_a_line_from_green_to_tee_is_turned(self):
         green, tee = ring(0, 300, 10, 10), ring(0, 0, 5, 5)
         self.assertEqual(osm.from_tee([(0, 300), (0, 0)], [tee], [green]), [(0, 0), (0, 300)])
@@ -274,6 +288,18 @@ class Print(unittest.TestCase):
                 k = names.index(f"hole {n} map")
                 self.assertEqual(k % 2, 1, "a map is the back of a leaf")
                 self.assertEqual(names[k + 1], f"hole {n} plan")
+
+    def test_putting_page_keeps_to_one_system(self):
+        from pypdf import PdfReader
+        for units, right, wrong in (("yd", "30 feet", "metres"), ("m", "9 metres", "feet")):
+            data = made_up_course(4)
+            data["units"] = units
+            with tempfile.TemporaryDirectory() as folder:
+                files = make.build(Book(course_with_hills(data, made_up_book(data)), None, folder), folder, ("letter",))
+                page = next(t for t in (p.extract_text() for p in PdfReader(files[0]).pages) if "Putting cheat sheet" in t)
+            self.assertIn(right, page)
+            self.assertNotIn(wrong, page)
+            self.assertEqual("inches" in page, units == "yd")
 
     def test_titles_break_after_a_sentence(self):
         self.assertEqual(two_rows("Forget the flag. Hit the middle.", 83, 20.7), ["Forget the flag.", "Hit the middle."])

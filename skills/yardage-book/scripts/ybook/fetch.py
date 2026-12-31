@@ -104,7 +104,8 @@ def course(course_id, folder, name=None, patch=None, aerial=True, units=None):
         far, key = min((to_line(c, line)[0], k) for k, line in starts.items())
         if far < 90 and key[0] == "this":
             holes[key[1]]["tees"].append(t)
-    missing = [n for n in range(1, max(holes, default=0) + 1) if n not in holes]
+    # The last holes can be missing too, so this counts to the end of the course and not to the last hole it found.
+    missing = [n for n in range(1, osm.total_of({"holes": holes}) + 1) if n not in holes] if holes else []
     if missing or not holes:
         notes.append(f"Not on the map: holes {missing or 'all'}. Add them with a patch file, see references/data-sources.md.")
     if not holes:
