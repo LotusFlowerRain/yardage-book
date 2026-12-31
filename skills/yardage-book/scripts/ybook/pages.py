@@ -48,6 +48,11 @@ TEXT = {
     "legal_text": "The pages and green maps fit the size limits of Rule 4.3a (4.25 by 7 inches, 3/8 inch for 5 yards). Some competitions only allow books they approve, so ask first.",
     "more": "More notes", "sticker": "Pro shop sticker\nor stamp here", "blank": "Notes", "yards": "yards", "metres": "metres", "yd": "yd", "m": "m",
 }
+# The same words for a book in metres.
+METRIC = {
+    "putting_sub": TEXT["putting_sub"].replace("4 inches", "11 cm"),
+    "read_steps": [s.replace("30 feet", "9 metres") for s in TEXT["read_steps"]],
+}
 SKY = {0: "Sun", 1: "Sun", 2: "Clouds", 3: "Cloudy", 45: "Fog", 48: "Fog", 51: "Drizzle", 53: "Drizzle", 55: "Drizzle", 61: "Rain", 63: "Rain", 65: "Heavy", 66: "Ice", 67: "Ice",
        71: "Snow", 73: "Snow", 75: "Snow", 77: "Snow", 80: "Showers", 81: "Showers", 82: "Heavy", 85: "Snow", 86: "Snow", 95: "Storm", 96: "Storm", 99: "Storm"}
 SKY_LONG = {"Drizzle", "Showers"}
@@ -59,7 +64,7 @@ TEE_COLORS = {"black": "#1b1b1b", "blue": "#2f6bb0", "white": "#ffffff", "gold":
 class Book:
     def __init__(self, course, weather, folder):
         self.course, self.b, self.weather, self.folder = course, course.book, weather, folder
-        self.t = {**TEXT, **(self.b.get("strings") or {})}
+        self.t = {**TEXT, **({} if course.units == "yd" else METRIC), **(self.b.get("strings") or {})}
         self.units = self.t["yards"] if course.units == "yd" else self.t["metres"]
         self.ud = self.t["yd"] if course.units == "yd" else self.t["m"]
         self.player = self.b.get("player") or {}
